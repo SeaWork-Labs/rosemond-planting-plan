@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}}</title>
+<style>
+  :root{
+    --green-900:#1b3a2a; --green-700:#26734d; --green-600:#2f8f5b; --green-100:#eaf5ee;
+    --green-50:#f4faf6; --amber:#b8730a; --amber-bg:#fff7e6; --amber-line:#f0c675;
+    --red:#b42318; --red-bg:#fef3f2; --red-line:#f5b5ae;
+    --ink:#1f2421; --ink-2:#4a534e; --ink-3:#79837d;
+    --line:#e3e9e5; --bg:#f6f8f6; --card:#ffffff;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    line-height:1.75; font-size:15px;
+  }
+  .wrap{max-width:960px; margin:0 auto; padding:32px 20px 72px}
+
+  /* ---------- header ---------- */
+  .hdr{
+    background:linear-gradient(135deg,var(--green-900) 0%,var(--green-700) 100%);
+    color:#fff; border-radius:16px; padding:28px 30px; margin-bottom:22px;
+  }
+  .hdr h1{margin:0 0 8px; font-size:27px; letter-spacing:.5px; font-weight:700}
+  .hdr .sub{opacity:.9; font-size:14px; margin-bottom:16px}
+  .hdr .meta{display:flex; flex-wrap:wrap; gap:8px}
+  .pill{
+    background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.28);
+    border-radius:999px; padding:4px 13px; font-size:12.5px;
+  }
+
+  /* ---------- cards ---------- */
+  .card{
+    background:var(--card); border:1px solid var(--line); border-radius:14px;
+    padding:22px 24px; margin-bottom:20px;
+  }
+  .card > h2{
+    margin:0 0 16px; font-size:17px; font-weight:700; color:var(--green-900);
+    display:flex; align-items:center; gap:9px;
+  }
+  .card > h2::before{
+    content:""; width:4px; height:17px; background:var(--green-600); border-radius:2px;
+  }
+  h3.sec{
+    font-size:14.5px; font-weight:700; color:var(--green-700);
+    margin:18px 0 8px; padding-bottom:6px; border-bottom:1px dashed var(--line);
+  }
+  h3.sec:first-of-type{margin-top:4px}
+
+  /* ---------- 录入信息 ---------- */
+  .igrid{display:grid; grid-template-columns:repeat(auto-fill,minmax(268px,1fr)); gap:12px}
+  .iitem{background:var(--green-50); border:1px solid var(--line); border-radius:10px; padding:12px 14px}
+  .iitem .k{font-size:12px; color:var(--ink-3); letter-spacing:.4px}
+  .iitem .v{font-size:15.5px; font-weight:700; color:var(--green-900); margin:2px 0 3px; word-break:break-all}
+  .iitem .h{font-size:12.5px; color:var(--ink-2)}
+
+  .kv{display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:10px 18px}
+  .kv div{font-size:14px}
+  .kv .k{color:var(--ink-3); font-size:12.5px}
+  .kv .v{font-weight:600}
+
+  /* ---------- alerts ---------- */
+  .alert{border-radius:10px; padding:14px 16px; margin-bottom:14px; font-size:14px}
+  .alert .t{font-weight:700; margin-bottom:6px}
+  .alert ul{margin:6px 0 0; padding-left:20px}
+  .alert li{margin:3px 0}
+  .a-danger{background:var(--red-bg); border:1px solid var(--red-line); color:#7a1d15}
+  .a-warn{background:var(--amber-bg); border:1px solid var(--amber-line); color:#7a4c05}
+  .a-ok{background:var(--green-100); border:1px solid #bfe3cd; color:var(--green-900)}
+  .a-info{background:#eff6ff; border:1px solid #c3ddfb; color:#14406b}
+
+  /* ---------- 阶段时间轴 ---------- */
+  .stage{
+    position:relative; padding-left:38px; padding-bottom:26px;
+    border-left:2px solid var(--line);
+  }
+  .stage:last-child{border-left-color:transparent; padding-bottom:0}
+  .stage .dot{
+    position:absolute; left:-11px; top:2px; width:20px; height:20px; border-radius:50%;
+    background:var(--green-600); border:3px solid #fff; box-shadow:0 0 0 2px var(--green-600);
+  }
+  .stage .dot span{
+    position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+    color:#fff; font-size:11px; font-weight:700;
+  }
+  .stage .head{display:flex; flex-wrap:wrap; align-items:baseline; gap:10px; margin-bottom:10px}
+  .stage .name{font-size:16.5px; font-weight:700; color:var(--green-900)}
+  .stage .date{
+    font-size:13px; font-weight:600; color:var(--green-700);
+    background:var(--green-100); border-radius:6px; padding:2px 10px;
+  }
+  .stage .dur{font-size:12.5px; color:var(--ink-3)}
+  .blocks{display:grid; gap:10px}
+  .blk{border:1px solid var(--line); border-radius:10px; overflow:hidden}
+  .blk .bt{
+    font-size:12.5px; font-weight:700; letter-spacing:.5px; padding:5px 12px;
+    background:var(--green-50); color:var(--green-700); border-bottom:1px solid var(--line);
+  }
+  .blk .bc{padding:9px 14px}
+  .blk ul{margin:0; padding-left:19px}
+  .blk li{margin:4px 0; font-size:14px; color:var(--ink-2)}
+  .blk li::marker{color:var(--green-600)}
+  .blkWarn .bt{background:#fff5f4; color:var(--red)}
+
+  /* ---------- 专项建议 ---------- */
+  .adj{margin-bottom:16px}
+  .adj .g{font-size:14.5px; font-weight:700; color:var(--green-900); margin-bottom:5px}
+  .adj ul{margin:0; padding-left:19px}
+  .adj li{margin:4px 0; font-size:14px; color:var(--ink-2)}
+
+  ul.plain{margin:0; padding-left:19px}
+  ul.plain li{margin:5px 0; font-size:14px; color:var(--ink-2)}
+
+  .foot{font-size:12.5px; color:var(--ink-3); line-height:1.8}
+  .foot strong{color:var(--ink-2)}
+  .src{font-size:12.5px; color:var(--ink-2); margin:4px 0; word-break:break-all}
+
+  @media print{
+    body{background:#fff; font-size:12px}
+    .wrap{max-width:100%; padding:0}
+    .card{break-inside:avoid; border-color:#ccc}
+    .stage{break-inside:avoid}
+    .hdr{background:var(--green-700) !important; -webkit-print-color-adjust:exact; print-color-adjust:exact}
+  }
+  @media (max-width:640px){
+    .wrap{padding:18px 12px 48px}
+    .hdr{padding:20px}
+    .hdr h1{font-size:21px}
+    .card{padding:16px}
+    .stage{padding-left:30px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hdr">
+    <h1>{{TITLE}}</h1>
+    <div class="sub">{{SUBTITLE}}</div>
+    <div class="meta">{{META_PILLS}}</div>
+  </div>
+
+  <div class="card">
+    <h2>一、您填写的信息</h2>
+    <div class="igrid">{{INPUT_CARDS}}</div>
+  </div>
+
+  <div class="card">
+    <h2>二、地区适配与茬口</h2>
+    {{REGION_BLOCK}}
+  </div>
+
+  <div class="card">
+    <h2>三、作物与生育期概览</h2>
+    {{OVERVIEW_BLOCK}}
+  </div>
+
+  <div class="card">
+    <h2>四、用肥与用种量估算</h2>
+    {{FERT_BLOCK}}
+  </div>
+
+  {{ROTATION_BLOCK}}
+
+  <div class="card">
+    <h2>五、分阶段种植方案（按时间顺序）</h2>
+    {{STAGES_HTML}}
+  </div>
+
+  <div class="card">
+    <h2>六、针对您情况的专项建议</h2>
+    {{ADJUSTMENTS_HTML}}
+  </div>
+
+  {{UNCERTAINTIES_BLOCK}}
+
+  <div class="card">
+    <h2>数据来源与免责说明</h2>
+    {{SOURCES_HTML}}
+  </div>
+
+</div>
+</body>
+</html>
